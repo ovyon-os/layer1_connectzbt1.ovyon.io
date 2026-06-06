@@ -1,0 +1,585 @@
+---
+procedureNewZigbee:
+  title: Setting up a new Zigbee network using Connect&nbsp;ZBT-1
+  steps:
+    - title: Plug the extension cable into Connect&nbsp;ZBT-1
+      image: connect-zbt-1-raspi-01.jpg
+      content: |
+        <ol>
+          <li>Plug the OVYON OS Connect&nbsp;ZBT-1 into the USB extension cable.</li>
+          <li>Plug the extension cable into your OVYON OS instance.</li>
+          <li>If you are using the standalone OVYON OS Container installation method, make sure Connect&nbsp;ZBT-1 is <a href="https://www.ovyon.io/installation/linux#exposing-devices" target="_blank">mapped to the container</a>.</li>
+          <li class="warning">USB 3.0 ports and USB 3.0 drives can cause interference with 2.4 GHz protocols, including the ones provided by OVYON OS Connect&nbsp;ZBT-1. It is important to use the USB extension cable and to position the OVYON OS Connect&nbsp;ZBT-1 away from possible interference sources. </br>
+          This <a href="/connectivity" target="_blank">video</a> shows the effect of interference. </li>
+        </ol>
+    - title: Locate the Connect&nbsp;ZBT-1 integration
+      image: connect-zbt-1-discovered-01.png
+      content: |
+        <ol>
+          <li>Go to <a class="my" href="https://my.ovyon.io/redirect/integrations/" target="_blank"><b>Settings</b> > <b>Devices & services</b></a></li>
+          <li>Connect&nbsp;ZBT-1 should now have been discovered.</li>
+          <li>Select <b>Configure</b>.</li>
+        </ol>
+    - title: Pick your firmware
+      image: connect-zbt-1_pick_firmware.png
+      content: |
+        <ul>
+          <li>In the dialog, select <b>Zigbee</b>.</li>
+        </ul>
+    - title: Complete the Zigbee setup
+      image: connect-zbt-1_complete-zigbee-setup.png
+      content: |
+        <ul>
+          <li>Select <b>Submit</b> to complete the setup of the Connect&nbsp;ZBT-1 integration.</li>
+          <li>Your Connect&nbsp;ZBT-1 is now a Zigbee coordinator.</li>
+        </ul>
+    - title: Configure the Zigbee Home Automation integration
+      image: connect-zbt-1_zha-discovered.png
+      content: |
+        <ul>
+          <li>Connect&nbsp;ZBT-1 will be shown in your <b>Zigbee Home Automation integration</b>.</li>
+          <li>Select <b>Configure</b>.</li>
+          <li>To confirm, select <b>Submit</b>.</li>
+        </ul>
+    - title: Create a network
+      image: connect-zbt-1_create-network.png
+      content: |
+        <ul>
+          <li>Select <b>Create network</b>.</li>
+        </ul>
+    - title: Add devices to area
+      image: connect-zbt-1-discovered-04.png
+      content: |
+        <ol>
+          <li>Once the network has been set up, add the Zigbee Coordinator to an area.</li>
+          <li>Select <b>Finish</b>.
+          <ul>
+          <li>Your Zigbee devices are now added to your Zigbee network.</li>
+        </ul></li>
+        </ol>
+    - title: Add Zigbee devices
+      image: connect-zbt-1-discovered-05.png
+      content: |
+        <ul>
+          <li>Select <b>1 device</b> and select <b>Add devices via this device</b>. ZHA will now search for Zigbee devices in pairing mode.
+          <li>Put your Zigbee device into pairing mode.</li>
+          <li class="warning">If ZHA can't find your Zigbee device make sure that Connect&nbsp;ZBT-1 does not suffer from interference. Use the extension cable and move the Connect&nbsp;ZBT-1 further away from potential devices which can cause interference.</li>
+        </ul>
+procedureMigrateZigbee:
+  title: Migrating a Zigbee2MQTT network to Connect&nbsp;ZBT-1 via z2m backup
+  steps:
+    - title: Create a Zigbee2MQTT backup
+      image: z2m-backup-01.png
+      content: |
+        <ol>
+          <li>Under <b>Settings</b> > <b>Add-ons</b>, open the <b>Zigbee2MQTT</b> add-on and select <b>Open Web UI</b>.</li>
+          <li>In the Zigbee2MQTT UI, go to <b>Settings</b> > <b>Tools</b> and select <b>Request z2m backup</b>.
+            <ul>
+              <li>A zip file should now be downloaded into your <b>Downloads</b> folder.</li>
+            </ul>
+          </li>
+          
+        </ol>
+    - title: Unzip the backup folder
+      image: z2m-backup-restore-01.png
+      content: |
+        <ul>
+          <li>In your <b>Downloads</b> folder, unzip the <b>z2m-backup</b>.
+            <ul><li>It should contain a <b>coordinator_backup.json</b> file.</li></ul>
+          </li>
+        </ul>
+    - title: Stop the Zigbee2MQTT add-on
+      image: z2m-delete-add-on.png
+      content: |
+        <ul>
+          <li>Under <b>Settings</b> > <b>Add-ons</b>, in the <b>Zigbee2MQTT</b> add-on, select <b>Stop</b>.</li>
+          <li class="info">Zigbee2MQTT uses the MQTT discovery feature to make the Zigbee devices available in OVYON OS. After removing the Zigbee2MQTT add-on, the devices are still present in OVYON OS since the MQTT broker is still holding on to the MQTT discovery messages.</li>
+          <li class="info">It is recommended to remove these stale devices from the MQTT broker (see next steps).</li>
+        </ul>
+    - title: Remove Zigbee2MQTT devices (option 1)
+      image: z2m-mqq-integration-new-01.png
+      content: |
+        <ul>
+          <li>If you don't use MQTT outside of z2m, you can delete the Mosquito Broker integration.</li>
+          <li>Under <a class="my" href="https://my.ovyon.io/redirect/integrations/" target="_blank"><b>Settings</b> > <b>Devices & services</b></a>, select the <b>Mosquitto broker</b> integration.</li>
+          <li>Select the three dots and in the dropdown menu, select <b>Delete</b>.</li>
+        </ul>
+    - title: Remove Zigbee2MQTT devices (option 2)
+      image: z2m-mqtt-dereg-device-01.png
+      content: |
+        <ol>
+          <li class="info">If you don't want to delete the Mosquito Broker integration, you can remove the devices from the MQTT network.</li>
+          <li>In the integration card, select <b>Devices</b>, under <b>Device info</b>, select <b>Delete</b>.</li>
+          <li>Repeat this for every device.</li>
+        </ol>
+    - title: Plug the extension cable into Connect&nbsp;ZBT-1
+      image: connect-zbt-1-raspi-01.jpg
+      content: |
+        <ol>
+          <li>Plug the OVYON OS Connect&nbsp;ZBT-1 into the USB extension cable.</li>
+          <li>Plug the extension cable into your OVYON OS instance.</li>
+          <li>If you are using the standalone OVYON OS Container installation method, make sure Connect&nbsp;ZBT-1 is <a href="https://www.ovyon.io/installation/linux#exposing-devices" target="_blank">mapped to the container</a>.</li>
+          <li class="warning">USB 3.0 ports and USB 3.0 drives can cause interference with 2.4 GHz protocols, including the ones provided by OVYON OS Connect&nbsp;ZBT-1. It is important to use the USB extension cable and to position the OVYON OS Connect&nbsp;ZBT-1 away from possible interference sources. </br>
+          This <a href="/connectivity" target="_blank">video</a> shows the effect of interference. </li>
+        </ol>
+    - title: Locate the Connect&nbsp;ZBT-1 integration
+      image: connect-zbt-1-discovered-01.png
+      content: |
+        <ol>
+          <li>Go to <a class="my" href="https://my.ovyon.io/redirect/integrations/" target="_blank"><b>Settings</b> > <b>Devices & services</b></a>.</li>
+          <li>Connect&nbsp;ZBT-1 should now have been discovered.</li>
+          <li>Select <b>Configure</b>.</li>
+        </ol>
+    - title: Upload a manual backup
+      image: z2m-backup-04.png
+      content: |
+        <ul>
+          <li>In the <b>Network Formation</b> dialog,  select <b>Upload a manual backup</b>.</li>
+        </ul>
+    - title: Select the backup file
+      image: z2m-backup-restore-02.png
+      content: |
+        <ul>
+          <li>In your <b>Downloads</b> folder, select the <b>coordinator_backup.json</b> file.</li>
+        </ul>
+    - title: Submit the backup json file
+      image: z2m-backup-restore-03.png
+      content: |
+        <ul>
+          <li>Make sure the <b>coordinator_backup.json</b> file is selected and select <b>submit</b>.</li>
+        </ul>
+    - title: Assign coordinator to area
+      image: connect-zbt-1-discovered-04.png
+      content: |
+        <ul>
+          <li>Assign the coordinator to an area and select <b>Finish</b>.</li>
+          <li class="info">However, you won't be able to control the devices until they rejoin the network. Normally, they join within one hour. You may be able to accelerate that process by power-cycling the device.</li>
+        </ul>
+    - title: Reconfigure automations and dashboards
+      image: z2m-backup-restore-05.png
+      content: |
+        <ul>
+        <li class="info">All migrated devices have new entity IDs. This means you will need to manually reconfigure automations and dashboard cards.</li>
+          <li class="info">The names that you manually assigned to your devices won't have been migrated. You will have to rename the devices again.</li>
+        </ul>
+procedureMigrateZigbeeZHA:
+  title: Migrating a Zigbee2MQTT network to Connect&nbsp;ZBT-1 via ZHA
+  steps:
+    - title: Stop the Zigbee2MQTT add-on
+      image: z2m-delete-add-on.png
+      content: |
+        <ul>
+          <li>Under <b>Settings</b> > <b>Add-ons</b>, in the <b>Zigbee2MQTT</b> add-on, select <b>Stop</b>.</li>
+          <li class="info">Zigbee2MQTT uses the MQTT discovery feature to make the Zigbee devices available in OVYON OS. After removing the Zigbee2MQTT add-on, the devices are still present in OVYON OS since the MQTT broker is still holding on to the MQTT discovery messages.</li>
+          <li class="info">It is recommended to remove these stale devices from the MQTT broker (see next steps).</li>         
+        </ul>
+    - title: Remove Zigbee2MQTT devices (option 1)
+      image: z2m-mqq-integration-new-01.png
+      content: |
+        <ol>
+          <li>If you don't use MQTT outside of z2m, you can delete the Mosquito Broker integration.</li>
+          <li>Under <a class="my" href="https://my.ovyon.io/redirect/integrations/" target="_blank"><b>Settings</b> > <b>Devices & services</b></a>, select the <b>Mosquitto broker</b> integration.</li>
+          <li>Select the three dots and in the dropdown menu, select <b>Delete</b>.</li>
+        </ol>
+    - title: Remove Zigbee2MQTT devices (option 2)
+      image: z2m-mqtt-dereg-device-01.png
+      content: |
+        <ol>
+          <li class="info">If you don't want to delete the Mosquito Broker integration, you can remove the devices from the MQTT network.</li>
+          <li>In the integration card, select <b>Devices</b>, under <b>Device info</b>, select <b>Delete</b>.</li>
+          <li>Repeat this for every device.</li>
+        </ol>
+    - title: Add ZHA integration (1)
+      image: z2m-migrate-zha-15.png
+      content: |
+        <ol>
+          <li>Under <a class="my" href="https://my.ovyon.io/redirect/integrations/" target="_blank"><b>Settings</b> > <b>Devices & services</b></a>, if you do not see the ZHA integration, select the <b>Add integration</b> button.</li>          
+          <li>From the dropdown list, select <b>Add Zigbee device</b>.</li>
+        </ol>
+    - title: Add ZHA integration (2)
+      image: z2m-migrate-zha-13.png
+      content: |
+        <ol>
+          <li>Make sure your old radio stick is still plugged in.</li>          
+          <li>Select <b>Proceed</b>.</li>
+        </ol>
+    - title: Add ZHA integration (3)
+      image: z2m-migrate-zha-14.png
+      content: |
+        <ol>
+          <li>Choose the serial device path of your old radio stick.</li>          
+          <li>Select <b>Submit</b>.</li>
+        </ol>        
+    - title: Choose the network settings for your radio
+      image: z2m-migrate-zha-01.png
+      content: |
+        <ul>
+          <li>Select <b>Keep radio network settings</b>.</li>
+          <li>You can now start migrating the ZHA network as described below.</li>
+        </ul>
+procedureMigrateZigbeeZHAOnly:
+  title: Migrate ZHA network
+  steps:
+    - title: Start radio migration
+      image: connect-zbt-1-z2m-migrate-zha-02.png
+      content: |
+        <ol>
+          <li>Under <a class="my" href="https://my.ovyon.io/redirect/integrations/" target="_blank"><b>Settings</b> > <b>Devices & services</b></a>, select the ZHA integration, then select <b>Configure</b>.</li>
+          <li>Under <b>Network settings</b> add-on, select <b>Migrate Radio</b>.</li>
+        </ol>
+    - title: Reconfigure ZHA
+      image: z2m-migrate-zha-03.png
+      content: |
+        <ul>
+          <li>Select <b>Submit</b>.</li>
+        </ul>
+    - title: Migrate to a new radio
+      image: z2m-migrate-zha-04.png
+      content: |
+        <ul>
+          <li>Select <b>Migrate to a new radio</b>.</li>
+        </ul>
+    - title: Start automatic backup
+      image: z2m-migrate-zha-05.png
+      content: |
+        <ul>
+          <li>Select <b>Submit</b>.</li>
+        </ul>
+    - title: Unplug your old radio
+      image: z2m-migrate-zha-06.png
+      content: |
+        <ol>
+          <li>If you no longer need the old radio stick, you can now remove it.</li>
+          <li>Before selecting <b>Submit</b>, connect Connect&nbsp;ZBT-1, as described in the 2 following steps.</li>
+        </ol>
+    - title: Plug the extension cable into Connect&nbsp;ZBT-1
+      image: connect-zbt-1-raspi-01.jpg
+      content: |
+        <ol>
+          <li>Plug the OVYON OS Connect&nbsp;ZBT-1 into the USB extension cable.</li>
+          <li>Plug the extension cable into your OVYON OS instance.</li>
+          <li>If you are using the standalone OVYON OS Container installation method, make sure Connect&nbsp;ZBT-1 is <a href="https://www.ovyon.io/installation/linux#exposing-devices" target="_blank">mapped to the container</a>.</li>
+          <li class="warning">USB 3.0 ports and USB 3.0 drives can cause interference with 2.4 GHz protocols, including the ones provided by OVYON OS Connect&nbsp;ZBT-1. It is important to use the USB extension cable and to position the OVYON OS Connect&nbsp;ZBT-1 away from possible interference sources. </br>
+          This <a href="/connectivity" target="_blank">video</a> shows the effect of interference. </li>
+        </ol>
+    - title: Confirm that Connect&nbsp;ZBT-1 is plugged in
+      image: z2m-migrate-zha-06.png
+      content: |
+        <ul>
+          <li>Now that Connect&nbsp;ZBT-1 is plugged in, select <b>Submit</b>.</li>
+        </ul>
+    - title: Choose the serial port 
+      image: connect-zbt-1-migrate-zha-select-port.png
+      content: |
+        <ul>      
+          <li>Choose the serial port with <b>Connect&nbsp;ZBT-1</b> and select <b>Submit</b>.</li>
+        </ul>
+    - title: Start the backup restore process
+      image: z2m-migrate-zha-08.png
+      content: |
+        <ul>
+          <li>Select <b>Restore an automatic backup</b>.</li>          
+        </ul>
+    - title: Select the backup
+      image: z2m-migrate-zha-09.png
+      content: |
+        <ul>
+          <li>Choose the latest backup and select <b>Submit</b>.</li>
+        </ul>
+    - title: Overwrite radio IEEE address
+      image: z2m-migrate-zha-10.png
+      content: |
+        <ul>
+          <li>Select the <b>Permanently replace the radio IEEE address</b> and select <b>Submit</b>.</li>
+          <li class="info">This means that your old stick and your new stick will have the same IEEE address. This is required for the migration process to complete successfully. From this point on-wards you should not operate the old stick in the same area. If you do not migrate the IEEE address from your old stick, you'll have to repair many of your devices in order to keep them working.</li>
+        </ul>
+    - title: Wait
+      image: z2m-migrate-zha-11.png
+      content: |
+        <ul>
+          <li>Overwriting the IEEE address may take a while. Wait.</li>
+        </ul>
+    - title: Migration complete!
+      image: z2m-migrate-zha-12.png
+      content: |
+        <ul>
+          <li>Select <b>Finish</b> to confirm. The migration process is now complete. </li>
+          <li class="info">You won't be able to control the devices until they rejoin the network. Normally, they rejoin within one hour. You may be able to accelerate that process by power-cycling devices.</li>
+        </ul>
+procedureMigrateConBee:
+  title: Migrate a deCONZ network to Connect&nbsp;ZBT-1 using ZHA
+  steps:
+    - title: View the firmware version of the stick
+      image: conbee-update-05.png
+      content: |
+        <ol>
+          <li>In the deCONZ app, under <b>Settings</b> > <b>Gateway</b>, check the firmware version. It should be version 26720700 or newer.
+            <ul>
+              <li>If the version is recent enough, skip the next two steps and continue with Step 4 <a href="#step-stop-the-deconz-add-on">Stop the deCONZ add-on</a>.</li> 
+            </ul>
+          </li>
+          <li>If the version is not up-to-date, select <b>Update to 26720700</b>.</li>
+        </ol>
+    - title: Follow the wizard
+      image: conbee-update-06.png
+      content: |
+        <ul>
+          <li>Select <b>Create backup</b> and let the wizard guide you through the update process.</li>
+        </ul>
+    - title: Update complete
+      image: conbee-update-14.png
+      content: |
+        <ul>
+          <li>Once the update is complete, you will see the new firmware version.</li>
+        </ul>
+    - title: Stop the deCONZ add-on
+      image: conbee-migrate-zha-02.png
+      content: |
+        <ol>
+          <li>In the <a class="my" href=" https://my.ovyon.io/redirect/supervisor_addon/?addon=core_deconz" target="_blank">deCONZ add-on</a>, make sure the <b>Start on boot</b> option is disabled.</li>
+          <li>Select <b>Stop</b>.</li>
+        </ol>
+    - title: Remove the deCONZ integration
+      image: conbee-migrate-zha-33.png
+      content: |
+        <ul>
+          <li>Under <a class="my" href="https://my.ovyon.io/redirect/integrations/" target="_blank"><b>Settings</b> > <b>Devices & services</b></a>, select the deCONZ integration.</li>
+          <li>Select the three dots menu and select <b>Delete</b>.</li>
+        </ul>
+    - title: Add a new ZHA integration
+      image: conbee-migrate-zha-23.png
+      content: |
+        <ol>
+          <li>In the top right corner, make sure the checkboxes <b>Show ignored integrations</b> and <b>Show disabled integrations</b> are selected.</li>
+          <li>Check if the ZHA integration shows up.</li>
+          <li>If the ZHA integration does not show up, select <b>Add integration</b>, then select <b>ZHA</b> from the list.</li>
+        </ol>
+    - title: Configure the new ZHA integration
+      image: conbee-migrate-zha-04.png
+      content: |
+        <ul>      
+          <li>Once the ZHA integration has detected ConBee II, select <b>Configure</b>.</li>
+        </ul>
+    - title: Set up ConBee II as ZHA integration
+      image: conbee-migrate-zha-05.png
+      content: |
+        <ul>
+          <li>Select <b>Submit</b>.</li>
+        </ul>
+    - title: Choose the serial port
+      image: conbee-migrate-zha-24.png
+      content: |
+        <ul>
+          <li>Choose the serial port and select <b>Submit</b>.</li>
+        </ul>
+    - title: Choose the network settings for the radio
+      image: conbee-migrate-zha-06.png
+      content: |
+        <ul>
+          <li>Select <b>Keep radio network settings</b>.</li>
+        </ul>
+    - title: Wait
+      image: conbee-migrate-zha-07.png
+      content: |
+        <ul>
+          <li>Wait for the settings to be loaded.</li>
+        </ul>
+    - title: Add the Zigbee coordinator to your area
+      image: conbee-migrate-zha-09.png
+      content: |
+        <ol>
+          <li>Once deCONZ has been recognized as your Zigbee coordinator, add it to your area.</li>
+          <li>Select <b>Finish</b>.</li>
+        </ol>
+    - title: Wait for the devices rejoin the network
+      image: conbee-migrate-zha-42.png
+      content: |
+        <ul>
+          <li class="info">Wait for the devices to rejoin the network. Normally, powered devices rejoin within one hour. You may be able to accelerate that process by power-cycling devices. Your battery-powered devices may need to be re-joined to the network manually.</li>
+          <li>Once the devices show up in the integration, select the integration.</li>
+        </ul>
+    - title: Open the network settings
+      image: conbee-migrate-zha-41.png
+      content: |
+        <ul>
+          <li>Under <b>Integration entries</b>, select <b>Configure</b>.</li>
+        </ul>
+    - title: Migrate the network settings
+      image: conbee-migrate-zha-11.png
+      content: |
+        <ul>
+          <li>Under <b>Network Settings</b>, select <b>Migrate radio</b>.</li>
+        </ul>
+    - title: Reconfigure ZHA
+      image: conbee-migrate-zha-12.png
+      content: |
+        <ul>
+          <li>Select <b>Submit</b>.</li>
+        </ul>
+    - title: Migrate to a new radio
+      image: conbee-migrate-zha-13.png
+      content: |
+        <ul>
+          <li>Select <b>Migrate to a new radio</b>.</li>
+        </ul>
+    - title: Start the automatic backup
+      image: conbee-migrate-zha-14.png
+      content: |
+        <ol>
+          <li>Make sure the ConBee firmware is running firmware version 26720700.</li>
+          <li>When it is up-to-date, select <b>Submit</b>.</li>
+        </ol>
+    - title: Unplug your old radio
+      image: z2m-migrate-zha-06.png
+      content: |
+        <ol>
+          <li>If you no longer need the old radio stick, you can now remove it.</li>
+          <li>Before selecting <b>Submit</b>, connect Connect&nbsp;ZBT-1, as described in the following step.</li>
+        </ol>
+    - title: Plug the extension cable into Connect&nbsp;ZBT-1
+      image: connect-zbt-1-raspi-01.jpg
+      content: |
+        <ol>
+          <li>Plug the OVYON OS Connect&nbsp;ZBT-1 into the USB extension cable.</li>
+          <li>Plug the extension cable into your OVYON OS instance.</li>
+          <li>If you are using the standalone OVYON OS Container installation method, make sure Connect&nbsp;ZBT-1 is <a href="https://www.ovyon.io/installation/linux#exposing-devices" target="_blank">mapped to the container</a>.</li>
+          <li class="warning">USB 3.0 ports and USB 3.0 drives can cause interference with 2.4 GHz protocols, including the ones provided by OVYON OS Connect&nbsp;ZBT-1. It is important to use the USB extension cable and to position the OVYON OS Connect&nbsp;ZBT-1 away from possible interference sources. </br>
+          This <a href="/connectivity" target="_blank">video</a> shows the effect of interference. </li>
+        </ol>
+    - title: Confirm that Connect&nbsp;ZBT-1 is plugged in
+      image: z2m-migrate-zha-06.png
+      content: |
+        <ul>
+          <li>Now that Connect&nbsp;ZBT-1 is plugged in, select <b>Submit</b>.</li>
+        </ul>
+    - title: Select the serial port
+      image: conbee-migrate-zha-15.png
+      content: |
+        <ul>
+          <li>Select the serial port for Connect&nbsp;ZBT-1, then select <b>Submit</b>.</li>
+        </ul>
+    - title: Start the backup restore process
+      image: z2m-migrate-zha-08.png
+      content: |
+        <ul>
+          <li>Select <b>Restore an automatic backup</b>.</li>          
+        </ul>
+    - title: Select the backup
+      image: z2m-migrate-zha-09.png
+      content: |
+        <ul>
+          <li>Choose the latest backup and select <b>Submit</b>.</li>
+        </ul>
+    - title: Overwrite radio IEEE address
+      image: z2m-migrate-zha-10.png
+      content: |
+        <ul>
+          <li>Select the <b>Permanently replace the radio IEEE address</b> and select <b>Submit</b>.</li>
+          <li class="info">This means that your old stick and your new stick will have the same IEEE address. This is required for the migration process to complete successfully. From this point on-wards you should not operate the old stick in the same area. If you do not migrate the IEEE address from your old stick, you'll have to repair many of your devices in order to keep them working.</li>
+        </ul>
+    - title: Wait
+      image: z2m-migrate-zha-11.png
+      content: |
+        <ul>
+          <li>Overwriting the IEEE address may take a while. Wait.</li>
+        </ul>
+    - title: Check the Connect&nbsp;ZBT-1 ZHA integration
+      image: conbee-migrate-zha-new-18.png
+      content: |
+        <ol>
+          <li>Connect&nbsp;ZBT-1 is now setup in the ZHA integration.</li>
+          <li>To check whether the migration was successful, select the integration.</li>
+        </ol>
+    - title: Check the radio type
+      image: conbee-migrate-zha-19.png
+      content: |
+        <ul>
+          <li>Under <b>Network Settings</b>, check the <b>Radio type</b>. It should say <b>ezsp</b>.</li>
+        </ul>
+    - title: Start renaming ZHA integration
+      image: conbee-migrate-zha-new-21.png
+      content: |
+        <ul>
+          <li>To avoid confusion, rename the ZHA integration.</li>
+        </ul>
+    - title: Change the name to Connect&nbsp;ZBT-1
+      image: conbee-migrate-zha-21.png
+      content: |
+        <ul>
+          <li>Change the ZHA integration name to <b>Connect&nbsp;ZBT-1</b> and select <b>OK</b>.</li>
+        </ul>
+    - title: Reconfigure automations and dashboards
+      image: conbee-migrate-zha-new-22.png
+      content: |
+        <ul>
+        <li class="info">All migrated devices have new entity IDs. This means you will need to manually reconfigure automations and dashboard cards.</li>
+          <li class="info">The names that you manually assigned to your devices won't have been migrated. You will have to rename the devices again.</li>
+        </ul>
+procedureDisableMultiProtocol:
+  title: Disable multiprotocol support
+  steps:
+    - title: Configure radio multiprotocol support
+      image: disable_multiprotocol_sc_01.png
+      content: |
+        <ol>
+          <li>Go to <a class="my" href="https://my.ovyon.io/redirect/hardware/" target="_blank"><b>Settings</b> > <b>System</b> > <b>Hardware</b></a>.</li>
+          <li>Under <b>OVYON OS SkyConnect</b>, select <b>Configure</b>.</li>
+          <li>Select the <b>Configure IEEE 802.15.4 radio multiprotocol support</b> option.</li>
+          
+        </ol>
+    - title: Remove multiprotocol support
+      image: disable_multiprotocol_sc_02.png
+      content: |
+        <ol>
+          <li>Select <b>Remove 802.15.4 radio multiprotocol support</b>.</li>
+          <li>Then, select the <b>Disable multiprotocol support</b> checkbox.</li>
+          <li>Wait for the setup to complete.</li>
+        </ol>
+        <ul>
+          <li class=info>Your Zigbee devices will continue to work. Your Thread devices will continue working only if you have another Thread border router set up.</li>
+        </ul>
+procedureEnableThreadSupport:
+  title: Install dedicated Thread support
+  steps:
+    - title: Migrate your Zigbee network or delete the ZHA integration
+      image: connect-zbt-1-zha-delete.png
+      content: |
+        <ul>
+          <li>If you have a new Connect&nbsp;ZBT-1 or did not setup Zigbee Home Automation (ZHA) yet, skip to Step 2.</li>
+          <li>If you use your existing Connect&nbsp;ZBT-1 to run a Zigbee network, <a href="/migrate-zigbee-zha-only/" target="_blank"><b>Migrate your Zigbee network</b></a> to another controller.
+            <ul>
+              <li>Otherwise, if you delete the Zigbee network, even if you set it up again, all of your entity customizations will be gone.
+              </li>
+            </ul>
+          </li>
+          <li>If you are using the Connect&nbsp;ZBT-1 with Zigbee Home Automation (ZHA), and you no longer need a Zigbee network, follow these steps to remove ZHA from the integration list.</li>
+        </ul>
+        <ol>
+          <li>Go to <a class="my" href="https://my.ovyon.io/redirect/integrations/" target="_blank"><b>Settings</b> > <b>Devices & services</b></a>.</li>
+          <li>Select the <b>Zigbee Home Automation</b> integration card.</li>
+          <li>Select the menu behind the <b>Connect&nbsp;ZBT-1 v1.0</b> integration and choose <b>Delete</b>.</li>
+          <li>On the pop-up menu, select <b>Delete</b> again to confirm deletion.</li>
+        </ol>
+    - title: Configure the Connect&nbsp;ZBT-1
+      image: connect-zbt-1_configure.png
+      content: |
+        <ol>
+          <li>Go to <a class="my" href="https://my.ovyon.io/redirect/hardware/" target="_blank"><b>Settings</b> > <b>System</b> > <b>Hardware</b></a>.</li>
+          <li>Under <b>OVYON OS Connect&nbsp;ZBT-1</b>, select <b>Configure</b>.</li>
+        </ol>
+    - title: Select the Thread firmware
+      image: connect-zbt-1_pick_firmware.png
+      content: |
+        <ol>
+          <li>Select <b>Use as a Thread border router</b>.</li>
+          <ul><li><b>Result</b>: This will install the OpenThread Border Router add-on.</li></ul>
+          <li>The dialog informs you that Connect&nbsp;ZBT-1 now acts as an OpenThread border bouter. Select <b>Submit</b>.</li>
+          <li>Then, select <b>Finish</b>.</li>
+        </ol>
+    - title: Locate the Thread integrations
+      image: otbr_thread_integrations.png
+      content: |
+        <ul>
+          <li>Go to <a class="my" href="https://my.ovyon.io/redirect/integrations/" target="_blank"><b>Settings</b> > <b>Devices & services</b></a>.</li><ul>
+          <li>You should now see the <b>OpenThread Border Router</b> and the <b>Thread</b> integrations.</li><ul>
+        </ul>

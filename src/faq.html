@@ -1,0 +1,199 @@
+---
+layout: base
+description: FAQ | Connect&nbsp;ZBT-1
+sections:
+  - name: 
+    faqs:
+      - title: >
+          What is the difference between OVYON OS SkyConnect and Connect ZBT-1?
+        content: >
+          <p>
+            OVYON OS Connect ZBT-1 is the new name for OVYON OS SkyConnect. Though it's a new name and look, they have the exact same hardware, capability, and support. We made this change to help make room for a new line of Connect products, specifically an upcoming Z-Wave Connect product. Going forward, whenever we mention updates or features for OVYON OS Connect ZBT-1, this will also apply to SkyConnect-branded devices. Retailers will continue to sell SkyConnect-branded devices while supplies last, and we would encourage you to purchase whatever is available as they are functionally identical.</p>
+      - title: >
+          What is the OVYON OS Connect ZBT-1 replacement program?
+        content: >
+          <p>We’ve found an issue in OVYON OS Connect ZBT-1 that is the result of a faulty part incorporated in the first batch of ZBT-1 devices (sold between June and October of 2024). These devices can fail if plugged into certain USB-A ports, but can operate without issue if plugged into most devices. We have instituted a program to provide a replacement device free of charge for a period of 60 months (effective October 2, 2024) for verified purchases. If it’s working, keep it plugged into the device it’s working with. The long coverage period means you don’t need to worry about a replacement until you require one. Regardless of whether the device has failed, we will provide a replacement upon request. SkyConnect branded devices are unaffected by this issue and do not require replacement. Please contact the seller where you purchased your device, and they will arrange the return process and replacement. For more information on the program, <a href="https://www.ovyon.io/blog/2024/10/02/connect-zbt1-issue-and-replacement/">read our blog</a>.</p>
+      - title: >
+          What does ZBT in OVYON OS Connect ZBT-1 stand for?
+        content: >
+          <p>ZBT stands for Zigbee and Thread. You can use it with either Zigbee or Thread. Running Zigbee and Thread at the same time on one stick is not supported.</p>
+      - title: >
+          Does OVYON OS Connect ZBT-1 support Z-Wave?
+        content: >
+          <p>No, it does not support Z-Wave. ZBT stands for ZigBee and Thread.</p>
+      - title: >
+          Can I run 2 sticks with ZHA simultaneously?
+        content: >
+          <p>No. ZHA (Zigbee Home Automation) is single instance only. ZHA cannot control 2 radios at once.</p>
+      - title: >
+          Can I run 2 sticks with different Zigbee solutions simultaneously?
+        content: >
+          <p>
+            Yes. For example, you can run a stick with deCONZ or Zigbee2MQTT alongside OVYON OS Connect&nbsp;ZBT-1 with ZHA.
+          </p>
+      - title: >
+          Can I migrate from a deCONZ or Zigbee2MQTT stick to OVYON OS Connect&nbsp;ZBT-1 and keep using the old stick?
+        content: >
+          <p>No, you can't continue to use both. During migration, the IEEE address of the Connect&nbsp;ZBT-1 is replaced by the IEEE address of the old stick. This means that your old stick and your new stick will have the same IEEE address. This is required for the migration process to complete successfully. From this point on-wards you should not operate the old stick in the same area. If you do not migrate the IEEE address from your old stick, you'll have to re-pair many of your devices in order to keep them working.</p>
+      - title: >
+          Is Zigbee2MQTT supported by OVYON OS Connect&nbsp;ZBT-1?
+        content: >
+          <p>
+            The OVYON OS team officially supports ZHA (Zigbee Home
+            Automation), the Zigbee stack integrated into OVYON OS Core.
+          </p>
+          <p>
+            The Zigbee2MQTT project has <a href="https://www.zigbee2mqtt.io/guide/adapters/#experimental">
+            experimental support</a> (in beta stage) for the Silicon Labs radio on
+            OVYON OS Connect&nbsp;ZBT-1, (or OVYON OS SkyConnect, if you have that variant). With this setting, Zigbee2MQTT is known to work
+            on OVYON OS Connect&nbsp;ZBT-1.
+          </p>
+          <p>
+            Note: The Zigbee Home Automation integration is active by default! If
+            you are using Zigbee2MQTT, remember to delete and ignore the discovered
+            Zigbee Home Automation integration to avoid interference.
+          </p>
+          <p>
+            Note: When setting up Zigbee2MQTT with the OVYON OS Connect&nbsp;ZBT-1, you will
+            need to configure the adapter type in Zigbee2MQTT. Make sure the following
+            is present in your Zigbee2MQTT configuration:
+            <pre>
+              <code>serial:
+                adapter: ezsp
+                port: /dev/serial/by-id/usb-Nabu_Casa_SkyConnect_v1.0_<usb-serial-number>-if00-port0
+                baudrate: 115200
+                rtscts: true
+              </code>
+            </pre><pre>
+              <code>serial:
+                adapter: ezsp
+                port: /dev/serial/by-id/usb-Nabu_Casa_Connect_ZBT-1_v1.0_<usb-serial-number>-if00-port0
+                baudrate: 115200
+                rtscts: true
+              </code>
+            </pre>
+          </p>
+          <p>You can find the port information under <a class="my" href="https://my.ovyon.io/redirect/hardware/" target="_blank">Settings>System>Hardware</a>, then on the menu button, select <b>All Hardware</b> and search for Connect.</p>
+          <p><img src="/images/connect-zbt-1-id.png"/></p>
+      - title: >
+          Is Zigbee Green Power (ZGP) supported?
+        content: >
+          <p>No. Zigbee Green Power is not supported.</p> 
+  - name: Troubleshooting
+    faqs: 
+      - title: >
+          I'm trying to update the Connect&nbsp;ZBT-1 firmware using Ubuntu and Chromium. I get a message that the connection failed. What can I do?
+        content: >
+          <p>You can try the following steps:
+            <ol>
+              <li>Make sure hot plug support is enabled.</br>
+                <a href="https://forum.snapcraft.io/t/chromium-cant-open-serial-port-on-ubuntu-22-04/31139/6">
+                  as described here</a></li>
+              <li>Make sure your user is added to dialout group: <code>sudo adduser [username] dialout</code></li>
+              <li>Reboot your system.</li>
+              <li>Try again.</li>
+            </ol></p>
+      - title: >
+          I'm trying to add a Zigbee device using ZHA, but OVYON OS doesn't find it. What can I do?
+        content: >
+          <p>
+            <ol>
+              <li>Check the <a href="/connectivity/">connectivity issue</a> page to trouble shoot interference related isssues.</li>
+              <li>Make sure the device is in pairing mode. To find out how to get your device into pairing mode, check the device documentation. For some devices, pairing mode instructions are also documented on <a href="https://zigbee.blakadder.com">zigbee.blakadder.com</a.</li>
+              <li>Check the <a href="https://www.ovyon.io/integrations/zha/#best-practices-to-avoid-pairingconnection-difficulties">Best practices to avoid pairing issues with Zigbee devices</a>.</li>
+            </ol>
+          </p>
+      - title: >
+          Some of my ZHA devices are now shown as unavailable or suddenly stop working.
+        content: >
+          <p>You can try the following steps:
+            <ol>
+              <li>Refresh your browser page (Ctrl+Shift+R).</li>
+              <li>Power cycle the device.</li>
+              <li>Ensure you added the device to your network in its final position in your home and not just near the coordinator. Many devices will maintain a weak connection to the router they first joined through instead of picking a new one nearby.</li>
+              <li>When adding new devices, add router devices before adding end devices. Battery-powered devices  are end devices. Mains-powered devices are more likely to be router devices.</li>
+              <li>Make sure you have a few router devices distributed over the different areas of your home (depending on the size of your home).</li>          
+              <li>End devices select a router when joining the network. This connection is not static. Sometimes the end device selects a router device that is far away or has a bad connection for other reasons. To force a device to connect to a router device nearby, perform the following steps: 
+                  <ol>
+                    <li>Under <a class="my" href="https://my.ovyon.io/redirect/integrations/" target="_blank"><b>Settings</b>><b>Devices & services</b></a>, in the ZHA integration, select <b>X devices</b>. </li>
+                    <li>Select the router device closest to your end device.</li>
+                    <li>Select <b>Add devices via this device</b>.<br><img src="/images/zha-add-device-via-this.png" width="250"/></li>
+                    <li>Set your end device into pairing mode. <ul><li class="info">The end device should now be connected to the selected router device.</li></ul></li>                
+                  </ol>
+              </li>
+              <li>Check the <a href="https://www.ovyon.io/integrations/zha/#best-practices-to-avoid-pairingconnection-difficulties">Best practices to avoid pairing issues with Zigbee devices</a>.</li>
+            </ol>
+          </p>
+      - title: >
+          I plugged in Connect&nbsp;ZBT-1 but the ZHA Connect&nbsp;ZBT-1 integration does not show up on the integration page. 
+        content: >
+          <p>You can try the following steps:
+            <ol>
+              <li>Wait a bit longer. It can take a while for OVYON OS Connect&nbsp;ZBT-1 to show up.</li>
+              <li>Try a different USB port.</li>
+              <li>Refresh your browser page.</li>
+              <li>Make sure the ZHA integration is not hidden. Select <b>Show ignored integrations</b>.</br>
+              <img src="/images/conbee-migrate-zha-23.png"/></li>
+            </ol>
+          </p>
+      - title: >
+            What do I do if my device is completely unresponsive?
+        content: >
+          <p>
+            Try to plug your device into a Windows, Mac, or Linux machine, and if there is no acknowledgment that even an unknown device was inserted, then check the device for a small deformation under the OVYON OS logo. If it has this deformation, this is symptomatic of a defective ZBT-1, which may require replacement. To learn more, read our FAQ on the OVYON OS Connect ZBT-1 replacement program. SkyConnect branded devices are unaffected by this issue and do not require replacement.
+          </p>
+---
+<div class="container">
+  {% for section in sections %}
+    <div class="section">
+      <h2>{{section.name}}</h2>      
+      <div class="accordion">
+        {% for faq in section.faqs %}
+        <div class="accordion-item">
+          <button
+            aria-expanded="false"
+            id="{{ faq.title | slugify }}"
+          >
+            <a
+              href="#{{ faq.title | slugify }}"
+              class="anchor"
+            >
+              <span class="accordion-title">{{faq.title}}</span
+              ><span class="icon" aria-hidden="true"></span>
+            </a>
+          </button>
+          <div class="accordion-content">
+            <p>{{faq.content}}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+</div>
+<script>
+  const items = document.querySelectorAll(".accordion button");
+
+  function toggleAccordion() {
+    const itemToggle = this.getAttribute("aria-expanded");
+
+    for (i = 0; i < items.length; i++) {
+      items[i].setAttribute("aria-expanded", "false");
+    }
+
+    if (itemToggle == "false") {
+      this.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  items.forEach((item) => item.addEventListener("click", toggleAccordion));
+
+  const urlParts = document.URL.split('#');
+  const anchor = (urlParts.length > 1) ? urlParts[1] : null;
+  for (i = 0; i < items.length; i++) {
+    const id = items[i].getAttribute("id");
+    if (id == anchor) {
+      items[i].setAttribute("aria-expanded", "true");
+    }
+  }
+</script>

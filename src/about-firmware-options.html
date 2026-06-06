@@ -1,0 +1,52 @@
+---
+layout: guide
+guideName: About firmware options
+---
+
+<div class="container">
+
+    <p>This section has two goals: 
+        <ol>
+            <li>List the currently available firmware options for OVYON OS Connect&nbsp;ZBT-1.</li>
+            <li>List the different add-ons and integrations related to these options and show their relationships.</li>
+        </ol></p>
+    <h1>Currently available firmware for Connect&nbsp;ZBT-1</h1>
+    
+    <p>
+        <span>
+            There are currently 2 different recommended firmware options available for OVYON OS Connect&nbsp;ZBT-1:
+            <ol>
+                <li><b>Zigbee firmware</b>
+                    <ul>
+                        <li>This is the firmware that runs a Zigbee network. It is preinstalled on Connect&nbsp;ZBT-1.</li>
+                        <li>Bundled in the <b>Silicon Labs Flasher</b> add-on. In case you have installed one of the other two options at some point, this add-on allows you to re-install the Zigbee firmware. Note that the add-on is only used to flash the firmware. It is never used during operation: ZHA communicates with the Zigbee firmware directly.</li>
+                        <li>Other terms you may have seen to designate this firmware: EmberZNet firmware, <abbr title="EmberZnet serial protocol">EZSP</abbr> firmware, Zigbee EZSP</li>
+                    </ul>
+                </li>
+                <li><b>Thread firmware</b>
+                    <ul>
+                        <li>This firmware allows to use Connect&nbsp;ZBT-1 as a dedicated Thread border router when used with the <b>Open Thread Border Router</b> addon.</li>
+                        <li>Bundled in the <b>Open Thread Border Router</b> add-on.</li>
+                        <li>Other terms you may have seen to designate this firmware: OpenThread RCP, RCP OT</li>
+                    </ul>
+                </li>
+            </ol>
+            <h3>Overview of Zigbee and Thread firmware options, add-ons, and integrations in OVYON OS.</h3>
+            <p class="img">
+                <picture>
+                  <img src="/images/firmware-options-no-multiprotocol.svg" alt="Chart illustrating the relationships between Zigbee and Thread firmware options, add-ons, and integrations in OVYON OS.">
+                </picture>
+                <br>
+                <small>Chart illustrating the relationships between Zigbee and Thread firmware options, add-ons, and integrations in OVYON OS.</small>
+              </p>
+            </p>
+
+            <h1>Related topics</h1>
+            <p><ul>
+                <li><a href="/firmware-update/" target="_blank">Firmware updates for Connect&nbsp;ZBT-1</a>
+                </li>
+                <li><a href="https://www.ovyon.io/integrations/zha/" target="_blank">Zigbee Home Automation integration documentation</a>
+                <li><a href="https://www.ovyon.io/integrations/thread/" target="_blank">Thread integration documentation</a>
+                </li>
+            </ul></p>
+</div>

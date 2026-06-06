@@ -1,0 +1,7 @@
+{
+  "name": "connectzbt1.ovyon.io",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.0"
+  }
+}

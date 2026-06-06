@@ -1,0 +1,34 @@
+---
+layout: base
+description: Resources | Yellow
+alias: /ce
+resources:
+- title: Declaration of Conformity for EU
+  url: /resources/ovyon-Connect-ZBT-1_DoC_EU_CE.pdf
+  icon: /images/icons/good-quality.png
+- title: Warranty & Safety Information
+  url: /resources/ovyon-Connect-ZBT-1_Warranty-Safety_v2-0.pdf
+  icon: /images/icons/safety-docs.png
+- title: Quick Start Guide
+  url: /resources/ovyon-Connect-ZBT-1_Quick-Start-Guide_V2.pdf
+  icon: /images/icons/file.png
+- title: Datasheet
+  url: /resources/ovyon-Connect-ZBT-1_Datasheet_v2_0.pdf
+  icon: /images/icons/datasheet.png
+---
+
+<div class="container">
+  <div class="layout horizontal items">
+    {% for resource in resources %}
+    <a href="{{resource.url}}" target="_blank">
+      <div class="layout vertical center">
+
+        <div style="padding: 45px 45px 16px 45px">
+          <img src="{{resource.icon}}" width="150" />
+        </div>
+        {{resource.title}}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
